@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>5G Simulator - learn by doing</title>
+  <meta name="description" content="Eighteen hands-on lessons about 5G NR, each with an animation and a live simulator.">
+  <script>
+    // Apply the saved theme before first paint to avoid a flash.
+    try {
+      var q = new URLSearchParams(location.search).get("theme");
+      var saved = q || localStorage.getItem("theme");
+      if (saved === "dark" || saved === "light") document.documentElement.setAttribute("data-theme", saved);
+    } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <a class="skip" href="#lesson">Skip to lesson</a>
+  <canvas id="bg" aria-hidden="true"></canvas>
+
+  <header class="top">
+    <button id="menu-btn" class="icon-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Show lessons">&#9776;</button>
+    <div class="brand">
+      <span class="logo" aria-hidden="true">5G</span>
+      <h1>5G Simulator</h1>
+    </div>
+    <span class="tag">read the lesson, then change the numbers</span>
+    <span class="top-spacer"></span>
+    <button id="theme-btn" class="icon-btn" type="button" aria-label="Switch between light and dark theme" title="Switch theme">
+      <span class="sun" aria-hidden="true">&#9728;</span><span class="moon" aria-hidden="true">&#9790;</span>
+    </button>
+  </header>
+
+  <div class="layout">
+    <nav id="nav" aria-label="Lessons">
+      <ol id="lesson-list"></ol>
+    </nav>
+
+    <main class="content">
+      <article id="lesson" tabindex="-1">
+        <p class="loading">Loading lessons&hellip;</p>
+      </article>
+
+      <aside id="sim-panel" aria-labelledby="sim-title" hidden>
+        <div class="sim-head">
+          <h2 id="sim-title">Simulation</h2>
+          <button id="wide-btn" type="button" aria-pressed="false"
+                  title="Give the simulation the full width (the lesson moves below)">Wide view</button>
+        </div>
+
+        <div class="tabs" role="tablist" aria-label="Simulation views">
+          <button type="button" role="tab" id="tab-anim" aria-controls="pane-anim" aria-selected="true">Watch it work</button>
+          <button type="button" role="tab" id="tab-charts" aria-controls="pane-charts" aria-selected="false"
+                  tabindex="-1">Detailed results</button>
+        </div>
+
+        <section id="pane-anim" role="tabpanel" aria-labelledby="tab-anim"></section>
+
+        <section id="pane-charts" role="tabpanel" aria-labelledby="tab-charts" hidden>
+          <p id="sim-blurb" class="blurb"></p>
+
+          <form id="controls" autocomplete="off" aria-label="Simulation parameters"></form>
+
+          <div class="actions">
+            <button id="run-btn" type="button" class="primary">Run</button>
+            <button id="seed-btn" type="button" hidden>New random draw</button>
+            <button id="reset-btn" type="button">Reset</button>
+            <label class="auto"><input type="checkbox" id="auto" checked> Run automatically</label>
+          </div>
+
+          <div id="status" role="status" aria-live="polite"></div>
+          <div id="error" role="alert" hidden></div>
+
+          <div id="results" hidden>
+            <img id="plot" alt="">
+            <dl id="metrics"></dl>
+            <div id="tables"></div>
+          </div>
+        </section>
+      </aside>
+    </main>
+  </div>
+
+  <script src="/static/anim/core.js"></script>
+  <script src="/static/anim/a01_numerology.js"></script>
+  <script src="/static/anim/a02_ofdm.js"></script>
+  <script src="/static/anim/a03_duplexing.js"></script>
+  <script src="/static/anim/a04_path_loss.js"></script>
+  <script src="/static/anim/a05_fading.js"></script>
+  <script src="/static/anim/a06_wideband.js"></script>
+  <script src="/static/anim/a07_link_adaptation.js"></script>
+  <script src="/static/anim/a08_channel_estimation.js"></script>
+  <script src="/static/anim/a09_network.js"></script>
+  <script src="/static/anim/a10_mimo_beamforming.js"></script>
+  <script src="/static/anim/a11_initial_access.js"></script>
+  <script src="/static/anim/a12_scheduling.js"></script>
+  <script src="/static/anim/a13_handover.js"></script>
+  <script src="/static/anim/a14_harq.js"></script>
+  <script src="/static/anim/a15_ldpc.js"></script>
+  <script src="/static/anim/a16_core_network.js"></script>
+  <script src="/static/anim/a17_slicing.js"></script>
+  <script src="/static/anim/a18_latency_urllc.js"></script>
+  <script src="/static/anim/a19_prach.js"></script>
+  <script src="/static/anim/a20_baseband.js"></script>
+  <script src="/static/anim/a21_refsig.js"></script>
+  <script src="/static/anim/a22_pdcch.js"></script>
+  <script src="/static/anim/a23_pdsch.js"></script>
+  <script src="/static/anim/a24_pusch.js"></script>
+  <script src="/static/anim/a25_pucch.js"></script>
+  <script src="/static/backdrop.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>
